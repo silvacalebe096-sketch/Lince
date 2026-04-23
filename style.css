@@ -1,0 +1,646 @@
+/* ==========================================================================
+   1. VARIÁVEIS GLOBAIS E RESET (A Regra 60-30-10)
+   ========================================================================== */
+:root {
+    /* 60% - A Base Noturna */
+    --midnight-purple: #0f051d;
+    --midnight-light: #180b2d;
+    
+    /* 30% - A Leitura e Contraste */
+    --ice-white: #f0f8ff;
+    --ice-white-dim: rgba(240, 248, 255, 0.7);
+    
+    /* 10% - O Gatilho (Ação e Dinheiro) */
+    --vibrant-green: #00ff7f;
+    --vibrant-green-glow: rgba(0, 255, 127, 0.4);
+    
+    /* Sistema */
+    --transition-fast: 0.2s ease;
+    --transition-smooth: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--midnight-purple);
+    font-family: 'Inter', sans-serif;
+    color: var(--ice-white);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, .logo-text {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.container {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ==========================================================================
+   2. IDENTIDADE VISUAL E LOGO (CSS PURO)
+   ========================================================================== */
+.logo-link {
+    text-decoration: none;
+}
+
+.logo-text {
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+/* Textura Gélida simulada por CSS nas letras */
+.icy-letter {
+    background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 40%, #bae6fd 50%, #e0f2fe 60%, #ffffff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+}
+
+/* Construção da letra I */
+.lince-i {
+    position: relative;
+    display: inline-block;
+    width: 10px; 
+    height: 30px; 
+    background: linear-gradient(to bottom, #e0f2fe, #ffffff);
+    margin: 0 10px 0 6px;
+    border-radius: 1px;
+}
+
+/* O Olho de Predador (Losango Verde) */
+.iris-diamond {
+    position: absolute;
+    top: -16px;
+    left: -2px; 
+    width: 14px;
+    height: 14px;
+    background-color: var(--vibrant-green);
+    transform: rotate(45deg);
+    box-shadow: 0 0 15px var(--vibrant-green);
+}
+
+/* Construção da letra C com Olho Felino Interno */
+.lince-c {
+    position: relative;
+}
+
+/* O olho de felino verde preenchendo o vazio do C */
+.cat-eye {
+    position: absolute;
+    top: 50%;
+    left: 55%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 12px;
+    height: 12px;
+    background-color: var(--vibrant-green);
+    border-radius: 80% 0; /* Cria o formato de folha/olho */
+    box-shadow: 0 0 10px var(--vibrant-green-glow);
+    z-index: -1;
+}
+
+/* Pupila vertical do felino */
+.cat-eye::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 5px;
+    width: 2px;
+    height: 6px;
+    background-color: var(--midnight-purple);
+    transform: rotate(-45deg);
+}
+
+/* ==========================================================================
+   3. CABEÇALHO (HEADER)
+   ========================================================================== */
+#main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 24px 0;
+    transition: var(--transition-smooth);
+    background: transparent;
+}
+
+/* Efeito Frosted Glass no Scroll */
+#main-header.scrolled {
+    background: rgba(15, 5, 29, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(240, 248, 255, 0.08);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+    align-items: center;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--ice-white);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition-fast);
+}
+
+.nav-item:hover {
+    color: var(--vibrant-green);
+    text-shadow: 0 0 8px var(--vibrant-green-glow);
+}
+
+.btn-entrar {
+    text-decoration: none;
+    color: var(--ice-white);
+    border: 1px solid var(--ice-white-dim);
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: var(--transition-fast);
+}
+
+.btn-entrar:hover {
+    background-color: rgba(240, 248, 255, 0.1);
+    border-color: var(--ice-white);
+}
+
+/* Hambúrguer Mobile */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 1001;
+}
+
+.hamburger .bar {
+    width: 28px;
+    height: 3px;
+    background-color: var(--ice-white);
+    transition: var(--transition-fast);
+    border-radius: 3px;
+}
+
+/* ==========================================================================
+   4. HERO SECTION (BANNER PRINCIPAL)
+   ========================================================================== */
+.hero {
+    height: 100vh;
+    min-height: 600px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background-color: var(--midnight-purple);
+    overflow: hidden;
+}
+
+/* Névoa de gelo estilhaçado usando CSS puro no fundo esquerdo */
+.frost-aura {
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(240,248,255,0.08) 0%, rgba(0,191,255,0.03) 30%, transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.hero-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 860px;
+}
+
+/* Neon Gélido Intenso (Sem Textura, Cor Sólida) */
+.neon-title {
+    font-size: 4.5rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    color: var(--ice-white);
+    text-transform: uppercase;
+    text-shadow: 
+        0 0 15px rgba(240, 248, 255, 0.6),
+        0 0 30px rgba(0, 191, 255, 0.4),
+        0 0 50px rgba(0, 191, 255, 0.2);
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--ice-white-dim);
+    margin-bottom: 48px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+}
+
+/* Botões Padronizados */
+.btn-primary {
+    display: inline-block;
+    background-color: var(--vibrant-green);
+    color: var(--midnight-purple);
+    text-decoration: none;
+    padding: 16px 40px;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 1rem;
+    transition: var(--transition-smooth);
+    box-shadow: 0 4px 15px var(--vibrant-green-glow);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 255, 127, 0.6);
+}
+
+.btn-secondary {
+    display: inline-block;
+    background-color: transparent;
+    color: var(--ice-white);
+    text-decoration: none;
+    padding: 16px 40px;
+    border-radius: 8px;
+    border: 2px solid var(--ice-white-dim);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1rem;
+    transition: var(--transition-smooth);
+}
+
+.btn-secondary:hover {
+    border-color: var(--ice-white);
+    background-color: rgba(240, 248, 255, 0.05);
+    transform: translateY(-4px);
+}
+
+.pulse-effect {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 255, 127, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(0, 255, 127, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 255, 127, 0); }
+}
+
+/* ==========================================================================
+   5. SEÇÕES DE CONTEÚDO (COMO FUNCIONA / VITRINE)
+   ========================================================================== */
+section {
+    padding: 120px 0;
+}
+
+.section-dark {
+    background-color: var(--midnight-purple);
+}
+
+.section-light {
+    background-color: var(--midnight-light);
+    border-top: 1px solid rgba(240, 248, 255, 0.03);
+    border-bottom: 1px solid rgba(240, 248, 255, 0.03);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 70px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    color: var(--ice-white);
+}
+
+.section-desc {
+    font-size: 1.1rem;
+    color: var(--ice-white-dim);
+}
+
+/* Grids */
+.grid-steps, .grid-vitrine {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px;
+}
+
+/* Cards Como Funciona */
+.step-card {
+    background-color: var(--midnight-light);
+    border: 1px solid rgba(240, 248, 255, 0.05);
+    border-radius: 12px;
+    padding: 48px 32px;
+    text-align: center;
+    transition: var(--transition-smooth);
+}
+
+.step-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(0, 255, 127, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.step-number {
+    width: 60px;
+    height: 60px;
+    background-color: var(--vibrant-green);
+    color: var(--midnight-purple);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin: 0 auto 24px auto;
+    box-shadow: 0 0 20px var(--vibrant-green-glow);
+}
+
+.step-title {
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+}
+
+.step-text {
+    color: var(--ice-white-dim);
+    font-size: 0.95rem;
+}
+
+/* Cards da Vitrine */
+.vitrine-card {
+    background-color: var(--midnight-purple);
+    border: 1px solid rgba(240, 248, 255, 0.05);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+.vitrine-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(240, 248, 255, 0.2);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+}
+
+.card-image-wrapper {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.placeholder-bg {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+}
+
+.vitrine-card:hover .placeholder-bg {
+    transform: scale(1.05);
+}
+
+.bg-purple { background: linear-gradient(135deg, #2a1050, #1a0a33); }
+.bg-blue { background: linear-gradient(135deg, #102a50, #0a1a33); }
+.bg-dark { background: linear-gradient(135deg, #333, #111); }
+
+.placeholder-text {
+    color: rgba(240, 248, 255, 0.4);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.badge-verified {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background-color: var(--vibrant-green);
+    color: var(--midnight-purple);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.card-content {
+    padding: 32px 24px;
+}
+
+.card-title {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.card-author {
+    color: var(--ice-white-dim);
+    font-size: 0.85rem;
+    margin-bottom: 24px;
+}
+
+.btn-whatsapp-outline {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: var(--vibrant-green);
+    border: 1px solid var(--vibrant-green);
+    padding: 12px 0;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: var(--transition-fast);
+}
+
+.btn-whatsapp-outline:hover {
+    background-color: var(--vibrant-green);
+    color: var(--midnight-purple);
+}
+
+.vitrine-cta-wrapper {
+    margin-top: 60px;
+    text-align: center;
+}
+
+/* ==========================================================================
+   6. RODAPÉ (FOOTER)
+   ========================================================================== */
+.site-footer {
+    background-color: #08020e;
+    padding: 80px 0 40px 0;
+    border-top: 1px solid rgba(240, 248, 255, 0.05);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 60px;
+}
+
+.footer-brand .logo-text {
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+}
+
+.footer-tagline {
+    color: var(--ice-white-dim);
+    font-size: 0.95rem;
+    max-width: 300px;
+}
+
+.footer-heading {
+    font-size: 1.1rem;
+    margin-bottom: 24px;
+    color: var(--ice-white);
+}
+
+.footer-list {
+    list-style: none;
+}
+
+.footer-list li {
+    margin-bottom: 12px;
+}
+
+.footer-list a {
+    text-decoration: none;
+    color: var(--ice-white-dim);
+    font-size: 0.9rem;
+    transition: var(--transition-fast);
+}
+
+.footer-list a:hover {
+    color: var(--vibrant-green);
+}
+
+.footer-copyright {
+    text-align: center;
+    padding-top: 32px;
+    border-top: 1px solid rgba(240, 248, 255, 0.05);
+    color: rgba(240, 248, 255, 0.4);
+    font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   7. ANIMAÇÕES DE SCROLL
+   ========================================================================== */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.animate-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   8. RESPONSIVIDADE (MOBILE & TABLET)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .neon-title { font-size: 3.5rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: span 2; }
+}
+
+@media (max-width: 768px) {
+    /* Menu Mobile */
+    .hamburger { display: flex; }
+    
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 250px;
+        height: 100vh;
+        background-color: rgba(15, 5, 29, 0.95);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        justify-content: center;
+        transition: 0.4s ease-in-out;
+        border-left: 1px solid rgba(240, 248, 255, 0.1);
+    }
+    
+    .nav-links.active { right: 0; }
+    
+    /* Tipografia e Espaçamentos */
+    section { padding: 80px 0; }
+    .neon-title { font-size: 2.5rem; }
+    .hero-subtitle { font-size: 1rem; }
+    .section-title { font-size: 2rem; }
+    
+    /* Botões */
+    .hero-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+    
+    /* Footer */
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+    .footer-brand { grid-column: span 1; display: flex; flex-direction: column; align-items: center;}
+}
